@@ -1,4 +1,4 @@
-# How to Set Up Your Profile in Oky
+# Setting up Your Profile
 
 Learn how to set up your profile in Oky so you can personalize your application experience and provide the information needed for its available features.
 
