@@ -3,196 +3,353 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oky Philippines Help &amp; User Guide</title>
+    <title>Oky Philippines — User Documentation &amp; Help Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #f8f9fa;
-            --text: #212529;
-            --muted: #57606a;
-            --card-bg: #ffffff;
-            --border: #e9ecef;
-            --accent: #d603d6;
+            --bg: #fffafc;
+            --surface: #ffffff;
+            --text: #1a1a2e;
+            --muted: #4a4a68;
+            --border: #f0e4ec;
+            --oky-pink: #e62e8a;
+            --oky-purple: #7b2cbf;
+
+            /* Section Card Palettes (High-contrast accessible tints & vibrant accents) */
+            --mint-bg: #6ef7e5;
+            --mint-hover: #53edd9;
+            --yellow-bg: #fff066;
+            --yellow-hover: #ffe93b;
+            --coral-bg: #ff948a;
+            --coral-hover: #ff7e73;
+            --blue-bg: #66c7ff;
+            --blue-hover: #4abaff;
+            --green-bg: #70db42;
+            --green-hover: #5ecf2d;
+            --pink-bg: #ff5ca8;
+            --pink-hover: #f74397;
         }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.55;
             color: var(--text);
             background-color: var(--bg);
             margin: 0;
-            padding: 2rem 1rem;
+            padding: 2rem 1.25rem 3rem;
         }
+
         .container {
-            max-width: 900px;
+            max-width: 980px;
             margin: 0 auto;
         }
+
+        /* Hero Header */
         header {
+            background: linear-gradient(135deg, #fff0f7 0%, #f3f0ff 100%);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 2.25rem 2rem;
             margin-bottom: 3rem;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
         }
-        h1 { font-size: 2.25rem; margin: 0 0 0.5rem 0; color: #1a1a1a; }
-        .subtitle { color: var(--muted); font-size: 1.1rem; margin: 0; }
 
-        section { margin-bottom: 2.5rem; }
-        h2 { font-size: 1.5rem; color: #24292e; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+        .brand-badge {
+            display: inline-block;
+            background-color: var(--oky-pink);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+        }
 
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin: 0 0 0.25rem 0;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .tagline {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--oky-pink);
+            margin: 0 0 0.75rem 0;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin: 0;
+            max-width: 680px;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 2.75rem;
+        }
+
+        h2 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text);
+            margin: 0 0 1.15rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .section-mint h2::before { background-color: #16c7b0; }
+        .section-yellow h2::before { background-color: #e6c200; }
+        .section-coral h2::before { background-color: #f05a4d; }
+        .section-blue h2::before { background-color: #1e96e6; }
+        .section-green h2::before { background-color: #3da813; }
+        .section-pink h2::before { background-color: #d91e78; }
+
+        /* Card Grid */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1rem;
+            gap: 1.25rem;
         }
+
         .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 1.5rem;
-            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            border-radius: 20px;
+            padding: 1.4rem 1.5rem;
             text-decoration: none;
-            color: inherit;
+            color: var(--text);
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            box-shadow: 0 4px 10px rgba(26, 26, 46, 0.06);
         }
+
         .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(26, 26, 46, 0.12);
         }
-        .card h3 { margin: 0 0 0.5rem 0; color: var(--accent); font-size: 1.15rem; }
-        .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
+        .card:focus-visible {
+            outline: 3px solid var(--oky-purple);
+            outline-offset: 3px;
+        }
+
+        .card h3 {
+            margin: 0 0 0.45rem 0;
+            font-size: 1.15rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        /* Section-specific Card Colors */
+        .section-mint .card { background-color: var(--mint-bg); }
+        .section-mint .card:hover { background-color: var(--mint-hover); }
+
+        .section-yellow .card { background-color: var(--yellow-bg); }
+        .section-yellow .card:hover { background-color: var(--yellow-hover); }
+
+        .section-coral .card { background-color: var(--coral-bg); }
+        .section-coral .card:hover { background-color: var(--coral-hover); }
+
+        .section-blue .card { background-color: var(--blue-bg); }
+        .section-blue .card:hover { background-color: var(--blue-hover); }
+
+        .section-green .card { background-color: var(--green-bg); }
+        .section-green .card:hover { background-color: var(--green-hover); }
+
+        .section-pink .card { background-color: var(--pink-bg); }
+        .section-pink .card:hover { background-color: var(--pink-hover); }
+
+        /* Important Medical Disclaimer Notice */
         .notice {
-            background: var(--card-bg);
-            border-left: 4px solid var(--accent);
-            border-radius: 4px;
-            padding: 1rem 1.25rem;
-            margin-top: 2rem;
-            font-size: 0.9rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--oky-pink);
+            border-radius: 14px;
+            padding: 1.15rem 1.35rem;
+            margin-top: 3rem;
+            font-size: 0.92rem;
             color: var(--muted);
+            box-shadow: 0 2px 8px rgba(26, 26, 46, 0.04);
         }
 
-        footer { margin-top: 3rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
-        footer a { color: var(--accent); text-decoration: none; }
-        footer a:hover { text-decoration: underline; }
+        .notice strong {
+            color: var(--text);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        footer p {
+            margin: 0.35rem 0;
+        }
+
+        footer a {
+            color: var(--oky-pink);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 1.75rem 1.35rem;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
     <header>
-        <h1>Oky Philippines Help</h1>
-        <p class="subtitle">Simple guides to help you track your period, stay private, and get the most out of Oky.</p>
+        <span class="brand-badge">User Documentation</span>
+        <h1>OKY Philippines</h1>
+        <p class="tagline">Explore. Understand. Navigate.</p>
+        <p class="subtitle">A question-driven, visual, and accessible user documentation guide for teenagers exploring the OKY Philippines application.</p>
     </header>
 
     <main>
-        <section>
-            <h2>Getting started with Oky</h2>
+        <!-- Section 1: Getting Started -->
+        <section class="section-mint">
+            <h2>Getting Started</h2>
             <div class="grid">
-                <a href="docs/task/install-and-set-up-oky.html" class="card">
-                    <h3>Install and set up Oky</h3>
-                    <p>Download the app on Android or iOS and create your personal profile.</p>
-                </a>
                 <a href="docs/concept/about-oky-philippines.html" class="card">
-                    <h3>About Oky Philippines</h3>
-                    <p>Learn what Oky is, who it is for, and the local partners behind the app.</p>
+                    <h3>About OKY Philippines</h3>
+                    <p>Learn about the application and its purpose.</p>
                 </a>
-                <a href="docs/reference/compatible-phones-and-offline-features.html" class="card">
-                    <h3>Compatible phones and offline features</h3>
-                    <p>Check if your phone can run Oky and see which tools work without mobile data.</p>
+                <a href="docs/task/downloading-and-installing-oky.html" class="card">
+                    <h3>Downloading and Installing OKY</h3>
+                    <p>Install Oky on your mobile device.</p>
+                </a>
+                <a href="docs/task/creating-an-account.html" class="card">
+                    <h3>Creating an Account</h3>
+                    <p>Register an account to begin using Oky.</p>
+                </a>
+                <a href="docs/task/setting-up-your-profile.html" class="card">
+                    <h3>Setting up Your Profile</h3>
+                    <p>Complete your profile and available preferences.</p>
                 </a>
             </div>
         </section>
 
-        <section>
-            <h2>Tracking your cycle and health</h2>
+        <!-- Section 2: Tracking Your Menstrual Cycle -->
+        <section class="section-yellow">
+            <h2>Tracking Your Menstrual Cycle</h2>
             <div class="grid">
-                <a href="docs/task/log-period-and-symptoms.html" class="card">
-                    <h3>Log your period and daily symptoms</h3>
-                    <p>Record period dates, flow levels, daily moods, and set up period reminders.</p>
+                <a href="docs/task/recording-your-period.html" class="card">
+                    <h3>Recording Your Period</h3>
+                    <p>Record the first day of your menstrual period.</p>
+                </a>
+                <a href="docs/task/recording-the-end-of-your-period.html" class="card">
+                    <h3>Recording the End of Your Period</h3>
+                    <p>Update your menstrual record when your period ends.</p>
+                </a>
+                <a href="docs/task/viewing-your-menstrual-calendar.html" class="card">
+                    <h3>Viewing Your Menstrual Calendar</h3>
+                    <p>Review your recorded dates in the calendar.</p>
                 </a>
                 <a href="docs/concept/how-period-predictions-work.html" class="card">
-                    <h3>How period predictions work</h3>
-                    <p>See how Oky estimates your next cycle and how to pause predictions anytime.</p>
-                </a>
-                <a href="docs/reference/icon-and-symbol-glossary.html" class="card">
-                    <h3>Icon, color, and symbol guide</h3>
-                    <p>Find out what each calendar droplet, mood face, and symptom icon means.</p>
+                    <h3>Understanding Calendar Predictions</h3>
+                    <p>Learn how to interpret the dates displayed in your calendar.</p>
                 </a>
             </div>
         </section>
 
-        <section>
-            <h2>Learning and exploring</h2>
+        <!-- Section 3: Recording Your Daily Experiences -->
+        <section class="section-coral">
+            <h2>Recording Your Daily Experiences</h2>
             <div class="grid">
-                <a href="docs/task/use-encyclopedia-and-quizzes.html" class="card">
-                    <h3>Use the Encyclopedia and Quizzes</h3>
-                    <p>Read verified period guides, bookmark favorites, and bust common myths.</p>
+                <a href="docs/task/using-the-daily-diary.html" class="card">
+                    <h3>Using the Daily Diary</h3>
+                    <p>Explore the daily diary and its available entries.</p>
                 </a>
-                <a href="docs/reference/languages-and-local-content.html" class="card">
-                    <h3>Languages and Filipino content</h3>
-                    <p>Explore Filipino, indigenous, and BARMM-inclusive menstrual health guides.</p>
+                <a href="docs/task/recording-your-symptoms.html" class="card">
+                    <h3>Recording Your Symptoms</h3>
+                    <p>Document physical changes using the available diary options.</p>
                 </a>
-                <a href="docs/reference/whats-inside-oky.html" class="card">
-                    <h3>What's inside Oky (quick tour)</h3>
-                    <p>Take a quick look at what each screen and tool inside Oky does.</p>
+                <a href="docs/task/recording-your-daily-mood.html" class="card">
+                    <h3>Recording Your Daily Mood</h3>
+                    <p>Record your daily mood using the application's available tools.</p>
                 </a>
             </div>
         </section>
 
-        <section>
-            <h2>Privacy, settings, and making Oky yours</h2>
+        <!-- Section 4: Exploring Educational Resources -->
+        <section class="section-blue">
+            <h2>Exploring Educational Resources</h2>
             <div class="grid">
-                <a href="docs/task/set-up-pin-and-shared-profiles.html" class="card">
-                    <h3>Set up a PIN and shared profiles</h3>
-                    <p>Lock your calendar and switch safely between accounts on a shared phone.</p>
+                <a href="docs/task/exploring-the-encyclopedia.html" class="card">
+                    <h3>Exploring the Encyclopedia</h3>
+                    <p>Browse educational content available in Oky.</p>
                 </a>
-                <a href="docs/concept/how-oky-protects-your-privacy.html" class="card">
-                    <h3>How Oky protects your privacy</h3>
-                    <p>Learn how your personal logs stay private and under your control.</p>
+                <a href="docs/task/taking-quizzes.html" class="card">
+                    <h3>Taking Quizzes</h3>
+                    <p>Explore the application's interactive learning activities.</p>
                 </a>
-                <a href="docs/task/customize-avatar-and-theme.html" class="card">
-                    <h3>Customize your avatar and theme</h3>
-                    <p>Switch your Oky Friend, change backgrounds, and unlock custom avatars.</p>
+                <a href="docs/task/accessing-health-facilities.html" class="card">
+                    <h3>Accessing Health Facilities</h3>
+                    <p>Find health facilities contact information through the app.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 5: Personalizing Your Experience -->
+        <section class="section-green">
+            <h2>Personalizing Your Experience</h2>
+            <div class="grid">
+                <a href="docs/task/customizing-your-oky-friend.html" class="card">
+                    <h3>Customizing Your Oky Friend</h3>
+                    <p>Explore available avatar and character settings.</p>
                 </a>
                 <a href="docs/reference/all-settings-and-unlockables.html" class="card">
-                    <h3>All settings and unlockables</h3>
-                    <p>Check every privacy, reminder, and customization option in one place.</p>
+                    <h3>Changing Application Settings</h3>
+                    <p>Review and adjust available application preferences.</p>
                 </a>
-                <a href="docs/reference/what-data-oky-uses.html" class="card">
-                    <h3>What data Oky uses and why</h3>
-                    <p>Helpful for girls and parents: see what Oky stores and which permissions are optional.</p>
-                </a>
-                <a href="docs/task/manage-or-delete-your-account.html" class="card">
-                    <h3>Manage or delete your account</h3>
-                    <p>Reset a forgotten PIN or permanently erase your profile and cycle history.</p>
-                </a>
-            </div>
-        </section>
-
-        <section>
-            <h2>Accessibility and quick fixes</h2>
-            <div class="grid">
                 <a href="docs/reference/accessibility-features.html" class="card">
-                    <h3>Accessibility features in Oky</h3>
-                    <p>Use Oky with TalkBack, VoiceOver, high-contrast text, and inclusive avatars.</p>
-                </a>
-                <a href="docs/reference/help-center-and-common-fixes.html" class="card">
-                    <h3>Help Center and quick fixes</h3>
-                    <p>Find local Philippine health clinics, official support, and fixes for common issues.</p>
+                    <h3>Managing Accessibility Preferences</h3>
+                    <p>Explore available accessibility options.</p>
                 </a>
             </div>
-        </section>
-
-        <div class="notice">
-            <strong>Important:</strong> Oky Philippines offers educational guides and local referrals, not emergency medical care. If you have severe pain, unusually heavy bleeding, or an urgent safety concern, talk to a trusted adult, visit a local health clinic, or call emergency services right away.
-        </div>
-    </main>
-
-    <footer>
-        <p>Oky Philippines User Guide &bull; Official site: <a href="https://okyapp.info/ph" target="_blank" rel="noopener">okyapp.info/ph</a> &bull; Support: <a href="mailto:oky.ph@plan-international.org">oky.ph@plan-international.org</a></p>
-        <p>Built with GitHub Pages &bull; Technical Writing Course</p>
-    </footer>
-</div>
-
-</body>
-</html>
+        </section
